@@ -39,3 +39,5 @@ main h1{font-size:42px;margin:8px 0}.actions{display:flex;flex-wrap:nowrap;margi
 #hud{top:calc(42px + env(safe-area-inset-top))}#controls{justify-content:space-between;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){button,#toast{transition:none}}
+
+.gift-entry{border-color:#b99a50;color:#ffdc76;background:#25223a}.gift-entry:hover{background:#40354a}.admin-results{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}.panel select{width:100%;padding:12px;background:#0a1020;color:#e8f3ff;border:1px solid #52627d;border-radius:8px;font:inherit;margin:6px 0 12px}
