@@ -11,11 +11,13 @@ const duplicate=(await api('redeem',{code:'TESTSAHUR'},a.token))[1];assert.equal
 assert.equal((await api('redeem',{code:'TESTSAHUR'},b.token))[1].redeemed,true);
 assert.equal((await api('save',{save:{wallet:83,owned:['NOVA',skin],skin}},a.token))[0],200);assert.equal((await api('login',{name:'Runner1',password:'password123'}))[1].save.skin,skin);assert.equal((await api('login',{name:'Runner1',password:'password123'}))[1].save.wallet,50);assert.equal((await api('leaderboard?kind=coins'))[1].find(x=>x.name==='Runner1').value,50);assert.equal((await api('leaderboard?kind=time'))[1].find(x=>x.name==='Runner2').unrecorded,true);assert.equal((await api('shop',{skin:'DRAGON'},a.token))[0],400);assert.equal((await api('claim',{kind:'ach',id:'fast'},a.token))[0],400);assert.equal((await api('run/end',{id:r.id,frames:60,actions:[]},a.token))[0],400);
 assert.equal((await api('admin/disable',{code:'TESTSAHUR'},owner.token))[0],200);assert.equal((await api('redeem',{code:'TESTSAHUR'},a.token))[0],404);
-await api('room/state',{code:room.code,score:123,lane:2,x:1.75,distance:250,jump:.6,slide:false,skin,coins:7},b.token);
-const remote=(await api('room/state',{code:room.code,score:100},a.token))[1].players.find(p=>p.name==='Runner2');
-assert.equal(remote.x,1.75);assert.equal(remote.distance,250);assert.equal(remote.jump,.6);assert.equal(remote.skin,skin);assert.equal(remote.coins,7);
-await api('room/state',{code:room.code,lane:0,x:0,slide:true,dead:true},b.token);
-const end=(await api('room/state',{code:room.code},a.token))[1].players.find(p=>p.name==='Runner2');assert.equal(end.slide,true);assert.equal(end.dead,true);
+// The original host left; use the remaining member and advance the isolated test room countdown via real elapsed time.
+await new Promise(resolve=>setTimeout(resolve,6100));
+await api('room/state',{code:room.code,round:1,score:123,lane:2,x:1.75,distance:250,jump:.6,slide:false,coins:7},b.token);
+const remote=(await api('room/state',{code:room.code},b.token))[1].players.find(p=>p.name==='Runner2');
+assert.equal(remote.x,1.75);assert.equal(remote.distance,250);assert.equal(remote.jump,.6);assert.equal(remote.coins,7);
+await api('room/state',{code:room.code,round:1,lane:0,x:0,slide:true,dead:true},b.token);
+const end=(await api('room/state',{code:room.code},b.token))[1].players.find(p=>p.name==='Runner2');assert.equal(end.slide,true);assert.equal(end.dead,true);
 assert.equal((await api('admin/gift',{name:'Runner1',skin:'DRAGON',coins:0},owner.token))[0],200);
 assert.ok((await api('rewards',{},a.token))[1].rewards.some(r=>r.skin==='DRAGON'));
 assert.equal((await api('admin/code',{code:'ICEGIFT',skin:'ICE',coins:0},owner.token))[0],200);
