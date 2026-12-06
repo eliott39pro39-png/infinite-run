@@ -80,3 +80,7 @@ main#menu{scrollbar-width:none;-ms-overflow-style:none}main#menu::-webkit-scroll
 
 /* Prevent browser scroll anchoring from moving reward lists after button updates. */
 .panel{overflow-anchor:none;scroll-behavior:auto}.claimed-tier{border-left:3px solid #65efb0;padding-left:8px}
+
+/* Power timers remain visible below the compact mobile HUD. */
+.in-race #powerup:not([hidden]){display:block!important;z-index:9;max-width:90vw!important;white-space:normal!important;font-size:12px!important;line-height:1.45;pointer-events:none;background:#102842f5!important;overflow-wrap:anywhere}
+@media(max-width:700px),(pointer:coarse){.in-race #powerup:not([hidden]){top:100%!important;left:0!important;margin-top:8px!important;padding:6px 9px!important;max-width:calc(100vw - 24px)!important}.in-race #racers{top:90px}}
