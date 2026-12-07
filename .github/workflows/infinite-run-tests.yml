@@ -14,3 +14,44 @@ jobs:
       - run: node --check server.mjs
       - run: node --check public/game.js
       - run: npm test
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ir_test
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: ir_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ir_test -d ir_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: infinite-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: node --test postgres-test.mjs
+        env:
+          DATABASE_URL: postgresql://ir_test:local_ci_only@127.0.0.1:5432/ir_test
+  mobile:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: infinite-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node --test browser-test.mjs
