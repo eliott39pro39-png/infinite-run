@@ -157,3 +157,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .in-race #status-stack{top:calc(6px + env(safe-area-inset-top));left:auto;right:8px;width:60vw;display:block}
  .in-race #status-stack #event-live{max-height:28px}
 }
+
+/* Score lisible sur petits écrans */
+#hud #score{font-size:clamp(28px,5vw,46px);font-variant-numeric:tabular-nums;color:#f5ffff;text-shadow:0 0 10px #50f6d566;line-height:1.05}
+#hud>div:first-child{min-width:0;flex-shrink:0}
+@media(max-width:700px){.in-race #hud #score{font-size:clamp(23px,6.6vw,34px)}.in-race #hud{gap:5px}.in-race #hud b{font-variant-numeric:tabular-nums}.in-race #hud #pause{min-height:44px;min-width:44px}}
+@media(max-width:350px){.in-race #hud #score{font-size:22px}.in-race #hud b{font-size:13px}}
