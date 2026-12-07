@@ -125,3 +125,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .in-race #hud{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
 }
 @media(max-height:500px) and (orientation:landscape) and (pointer:coarse){#menu-runner-space{height:92px}#menu .menu-groups{max-width:620px}}
+
+/* V5.9 ADMIN control center: shared page, clear color-coded sections */
+.admin-wide .admin-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.admin-wide .admin-section{--admin-accent:#76def3;--admin-tint:#142b40;border:1px solid var(--admin-accent);border-radius:13px;background:linear-gradient(145deg,var(--admin-tint),#10192c);padding:14px;margin:12px 0;min-width:0}
+.admin-wide .admin-dashboard .admin-section{margin:0}
+.admin-wide .admin-accounts{--admin-accent:#75d8ff;--admin-tint:#142e44}
+.admin-wide .admin-economy{--admin-accent:#ffd378;--admin-tint:#392d20}
+.admin-wide .admin-events{--admin-accent:#c49fff;--admin-tint:#302344}
+.admin-wide .admin-community{--admin-accent:#76e5a8;--admin-tint:#17382d}
+.admin-wide .admin-section h3{margin:0;color:var(--admin-accent);font-size:17px}
+.admin-wide .admin-section p{margin:7px 0 11px;font-size:13px;overflow-wrap:anywhere}
+.admin-wide .admin-shortcuts{display:grid;gap:7px}
+.admin-wide .admin-shortcuts button{width:100%;margin:0;min-height:44px;text-align:left;background:#101b2e;color:#eef6ff;border-color:#53617b;padding:10px 12px;font-size:13px;white-space:normal}
+.admin-wide .admin-shortcuts button:hover,.admin-wide .admin-shortcuts button:focus-visible{border-color:var(--admin-accent);background:var(--admin-tint)}
+.admin-wide .admin-section input,.admin-wide .admin-section select{max-width:100%}
+.admin-wide .admin-section .item{border-color:#495672}
+@media(max-width:700px){.admin-wide .admin-dashboard{grid-template-columns:1fr;gap:9px}.admin-wide .admin-section{padding:10px}.admin-wide .admin-section h3{font-size:15px}.admin-wide .admin-section button{white-space:normal;overflow-wrap:anywhere}.admin-wide .admin-shortcuts button{font-size:12px}}
