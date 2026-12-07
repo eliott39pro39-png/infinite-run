@@ -163,3 +163,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #hud>div:first-child{min-width:0;flex-shrink:0}
 @media(max-width:700px){.in-race #hud #score{font-size:clamp(23px,6.6vw,34px)}.in-race #hud{gap:5px}.in-race #hud b{font-variant-numeric:tabular-nums}.in-race #hud #pause{min-height:44px;min-width:44px}}
 @media(max-width:350px){.in-race #hud #score{font-size:22px}.in-race #hud b{font-size:13px}}
+
+/* Maintenance: lightweight neon animation, no extra canvas */
+.maintenance-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:24px;background:radial-gradient(ellipse at 50% 30%,#22295ee8 0%,#090d22 55%,#040611 100%);color:#eaffff;text-align:center}
+.maintenance-screen:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 42px,#50f6d512 43px 44px),repeating-linear-gradient(90deg,transparent 0 42px,#50f6d512 43px 44px);mask-image:linear-gradient(transparent,#000)}
+.maintenance-box{position:relative;width:min(100%,520px);padding:clamp(22px,6vw,48px);border:1px solid #50f6d5;border-radius:20px;background:#0a1229;box-shadow:0 0 35px #50f6d52b}
+.maintenance-box h1{font-size:clamp(28px,7vw,54px);line-height:1.05;color:#50f6d5}
+.maintenance-icon{font-size:52px;animation:maintenance-pulse 2s ease-in-out infinite}
+.maintenance-message{overflow-wrap:anywhere;line-height:1.5}
+.maintenance-box button{min-height:44px;margin-top:16px}
+@keyframes maintenance-pulse{50%{transform:translateY(-5px);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.maintenance-icon{animation:none}}
