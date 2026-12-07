@@ -174,3 +174,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .maintenance-box button{min-height:44px;margin-top:16px}
 @keyframes maintenance-pulse{50%{transform:translateY(-5px);opacity:.65}}
 @media(prefers-reduced-motion:reduce){.maintenance-icon{animation:none}}
+
+/* Keep close accessible throughout every scrollable dialog */
+.panel #close{position:sticky;top:0;right:auto;display:block;margin:0 0 -44px auto;min-width:44px;min-height:44px;width:44px;padding:0;z-index:90;background:#162740;color:#eaffff;border:1px solid #6be4ed;border-radius:12px;box-shadow:0 3px 12px #0009;touch-action:manipulation;cursor:pointer}
+.panel #content>h2{padding-right:12px;min-height:44px;margin-right:44px}
