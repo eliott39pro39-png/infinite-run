@@ -84,3 +84,20 @@ main#menu{scrollbar-width:none;-ms-overflow-style:none}main#menu::-webkit-scroll
 /* Power timers remain visible below the compact mobile HUD. */
 .in-race #powerup:not([hidden]){display:block!important;z-index:9;max-width:90vw!important;white-space:normal!important;font-size:12px!important;line-height:1.45;pointer-events:none;background:#102842f5!important;overflow-wrap:anywhere}
 @media(max-width:700px),(pointer:coarse){.in-race #powerup:not([hidden]){top:100%!important;left:0!important;margin-top:8px!important;padding:6px 9px!important;max-width:calc(100vw - 24px)!important}.in-race #racers{top:90px}}
+
+/* V5.8.1: compact one-page neon navigation */
+#menu .menu-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#menu .menu-group{--accent:#50f6d5;--tint:#11332f;min-width:0;padding:8px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:11px;background:linear-gradient(145deg,var(--tint),#0b1425ec);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+#menu .group-progress{--accent:#66e8f4;--tint:#123344}
+#menu .group-competition{--accent:#ffcb6e;--tint:#392d20}
+#menu .group-bonus{--accent:#bda0ff;--tint:#29223f}
+#menu .group-personal{--accent:#77e9aa;--tint:#17382e}
+#menu .menu-group>small{color:var(--accent);font-weight:850;font-size:11px;letter-spacing:.8px;margin:0 0 6px;text-transform:uppercase}
+#menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#menu .menu-grid button{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;min-height:34px;padding:5px 7px;border-color:color-mix(in srgb,var(--accent) 30%,#24334b);background:#101a2cde;color:#f1f6ff;font-size:12px;line-height:1.15;text-align:left;overflow-wrap:anywhere}
+#menu .menu-grid button:hover,#menu .menu-grid button:focus-visible{background:var(--tint);border-color:var(--accent)}
+#menu .menu-icon{font-size:15px;flex-shrink:0;color:var(--accent)}
+#menu .menu-admin-shortcut{grid-column:1/-1;min-height:34px;text-align:center;padding:6px 12px;color:#ffca76;border:1px solid #c18b51;background:#30251deb;font-size:12px}
+@media(min-width:701px) and (pointer:fine){main#menu{width:min(720px,66vw)}#menu .menu-group{padding:7px}#menu .menu-grid button{min-height:clamp(28px,4.6vh,39px);font-size:clamp(10px,1.5vh,13px)}#menu .menu-groups{gap:7px}#menu h1{font-size:clamp(40px,min(7vw,10vh),96px)}}
+@media(max-width:700px),(pointer:coarse){#menu .menu-groups{max-width:620px;gap:7px}#menu .menu-group{padding:6px}#menu .menu-group>small{font-size:10px;letter-spacing:.3px}#menu .menu-grid button{min-height:42px;padding:5px;font-size:11px;gap:4px}#menu .menu-icon{font-size:13px}main#menu h1{font-size:clamp(38px,10vw,65px);margin:10px 0}main#menu .actions,main#menu .stats{margin:10px 0}main#menu>p{margin:6px 0;font-size:12px;max-width:none}}
+@media(max-width:360px){#menu .menu-grid button{flex-direction:column;justify-content:center;text-align:center;font-size:10px}#menu .menu-group>small{font-size:9px}}
