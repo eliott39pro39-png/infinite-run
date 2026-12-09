@@ -266,3 +266,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Ranked duel panels */
 .ranked-card{border:1px solid #6b8cbd;background:#18273e;padding:12px;border-radius:12px}.ranked-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:12px 0}.ranked-versus>strong{color:#f4ce82}.ranked-player{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0}.ranked-profile{font-weight:750;color:#b8d5ff}.ranked-versus .ranked-player small{white-space:normal}
+
+.clan-division{border:1px solid #425873;border-radius:12px;padding:10px;margin:9px 0;background:#142236}.clan-division h3{margin:0 0 8px;color:#cce3fb;font-size:15px}.clan-division .my-rank{border-color:#5bd8be}
